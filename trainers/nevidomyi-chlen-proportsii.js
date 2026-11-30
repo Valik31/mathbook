@@ -5,6 +5,14 @@
  * невідомий середній член = добуток крайніх : відомий середній.
  * Як описати тренажер — див. коментар до MB.trainer у js/core.js.
  */
+// Картка «Основна властивість пропорції» — спільна для тренажерів розділу «Відношення і пропорція»
+function proportionRuleCard(note) {
+  return `<div class="rulecard prop-rule"><span class="rc-n">Основна властивість пропорції</span>
+    <span><span class="p-ext">a</span> : <span class="p-mid">b</span> = <span class="p-mid">c</span> : <span class="p-ext">d</span></span><span class="op">→</span>
+    <span><span class="p-ext">a</span> · <span class="p-ext">d</span> = <span class="p-mid">b</span> · <span class="p-mid">c</span></span>
+    <span class="rc-note">${note || '<span class="p-ext">Крайні</span> · <span class="p-ext">крайні</span> = <span class="p-mid">середні</span> · <span class="p-mid">середні</span>'}</span></div>`;
+}
+
 MB.trainer('Невідомий член пропорції', {
   section: 'Відношення і пропорція',
   desc: 'Добуток крайніх членів дорівнює добутку середніх. Знайди x.',
@@ -24,10 +32,7 @@ MB.trainer('Невідомий член пропорції', {
     const prop = t.form === 'frac'
       ? `${F(term(0), term(1))}<span class="op">=</span>${F(term(2), term(3))}`
       : `${term(0)}<span class="op">:</span>${term(1)}<span class="op">=</span>${term(2)}<span class="op">:</span>${term(3)}`;
-    const card = `<div class="rulecard prop-rule"><span class="rc-n">Основна властивість пропорції</span>
-      <span><span class="p-ext">a</span> : <span class="p-mid">b</span> = <span class="p-mid">c</span> : <span class="p-ext">d</span></span><span class="op">→</span>
-      <span><span class="p-ext">a</span> · <span class="p-ext">d</span> = <span class="p-mid">b</span> · <span class="p-mid">c</span></span>
-      <span class="rc-note"><span class="p-ext">Крайні</span> · <span class="p-ext">крайні</span> = <span class="p-mid">середні</span> · <span class="p-mid">середні</span></span></div>`;
+    const card = proportionRuleCard();
     return `${card}<div class="eqn-row prop">${prop}</div>
       <div class="eqn-row"><i class="xv">x</i><span class="op">=</span>(${inp('перший множник')}<span class="dot">·</span>${inp('другий множник')})<span class="op">:</span>${inp('дільник')}</div>
       <div class="eqn-row"><i class="xv">x</i><span class="op">=</span>${inp('значення x')}</div>`;

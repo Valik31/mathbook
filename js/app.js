@@ -168,7 +168,7 @@ function answer(value, btn) {
   $('#next').hidden = false; $('#next').focus();
 }
 function bindFrac() {
-  const inputs = [...document.querySelectorAll('.eqn input')];
+  const inputs = [...document.querySelectorAll('.eqn input:not([type=hidden])')];
   inputs[0].focus();
   inputs.forEach((el, k) => el.addEventListener('keydown', e => { // Enter — до наступного поля, на останньому — перевірка
     if (e.key !== 'Enter') return;
@@ -183,7 +183,10 @@ function fracCheck() {
   const inputs = [...document.querySelectorAll('.eqn input')], fb = $('#fb');
   const v = inputs.map(el => parseInt(el.value.replace(/[^\d-]/g, ''), 10));
   inputs.forEach(el => el.classList.remove('no'));
-  if (v.some(isNaN)) { fb.textContent = 'Заповни всі поля.'; fb.className = 'fb warn'; return; }
+  if (v.some(isNaN)) {
+    const onlyChoice = inputs.every((el, k) => !isNaN(v[k]) || el.type === 'hidden');
+    fb.textContent = onlyChoice ? 'Обери відповідь: «Так» або «Ні».' : 'Заповни всі поля.'; fb.className = 'fb warn'; return;
+  }
   const r = game.frac.check(game.items[game.i], v);
   if (r.ok) return fracFinish(true, 'Правильно!');
   fb.textContent = r.msg; fb.className = 'fb ' + (r.soft ? 'warn' : 'no');
@@ -197,6 +200,7 @@ function fracFinish(ok, html) {
   if (game.results[game.i] === undefined) { game.results[game.i] = ok; setDot(ok); }
   const fb = $('#fb'); fb.innerHTML = html; fb.className = 'fb ' + (ok ? 'ok' : 'no');
   document.querySelectorAll('.eqn input').forEach(el => { el.disabled = true; el.classList.toggle('ok', ok); });
+  document.querySelectorAll('.eqn .yn button').forEach(b => { b.disabled = true; });
   $('#fcheck').hidden = true; $('#fshow').hidden = true;
   $('#next').hidden = false; $('#next').focus();
 }

@@ -28,7 +28,7 @@ trainers/             кожен тренажер — окремий файл
   skorochennia-drobiv.js, zvedennia-do-znamennyka.js, dodavannia-vidnimannia-drobiv.js,
   mnozhennia-drobiv.js, peretvorennia-mishanoho-chysla.js, mnozhennia-mishanykh-chysel.js,
   vzaiemno-oberneni-chysla.js, dilennia-drobiv.js,
-  nevidomyi-chlen-proportsii.js   (розділ «Відношення і пропорція»)
+  nevidomyi-chlen-proportsii.js, chy-utvoriuiut-proportsiiu.js   (розділ «Відношення і пропорція»)
 lessons/              кожен інтерактивний урок — окремий файл
 apps-script/Code.gs   сервер для Google Таблиці
 ar-lab/               AR/VR-лабораторія
