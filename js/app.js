@@ -87,9 +87,10 @@ function trainersView() {
     ${me.done.includes(name) ? '<span class="tag">Пройдено</span>' : ''}<button class="btn sm" onclick="startFrac('${name}')">Почати</button></div>`;
   const all = Object.entries(FRACTION_TRAINERS);
   const teacherBuilt = all.filter(([, T]) => T.teacher).map(fracItem).join(''); // тренажери вчителя, вбудовані в сайт
-  const fracs = all.filter(([, T]) => !T.teacher).map(fracItem).join('');
+  const sections = {}; // решта — за розділами (поле section у файлі тренажера), у порядку підключення
+  all.filter(([, T]) => !T.teacher).forEach(e => (sections[e[1].section || 'Дроби'] = sections[e[1].section || 'Дроби'] || []).push(fracItem(e)));
   return `<h2>Від учителя</h2><div class="list">${teacherBuilt + fromTeacher || '<p class="muted">Учитель ще не додав тренажерів.</p>'}</div>
-    <h2>Дроби</h2><div class="list">${fracs}</div>
+    ${Object.entries(sections).map(([name, items]) => `<h2>${esc(name)}</h2><div class="list">${items.join('')}</div>`).join('')}
     <h2>Генератори прикладів</h2><div class="list">${gens}</div>`;
 }
 function lessonsView() {

@@ -263,3 +263,12 @@ label.chk{display:flex;gap:8px;align-items:center;font-weight:600}
 .tag.wait{background:#FFF3CC;color:#8A6200}
 .big-n{font-size:1.3em;font-weight:700}
 .op.lbl{font-size:.75em;font-weight:600;color:var(--muted)}
+/* пропорція: крайні члени — червоні, середні — сині */
+.p-ext{color:var(--red);font-weight:700} .p-mid{color:var(--blue);font-weight:700}
+.eqn-row.prop{font-size:1.5em;gap:8px}
+.xv{font-weight:700;font-size:1.15em}
+.prop-rule{font-size:1.1rem}
+.eqn-row>input{width:2.8em;font:inherit;font-size:1.35rem;text-align:center;border:2px solid var(--line);border-radius:8px;padding:3px;background:var(--paper)}
+.eqn-row>input:focus{outline:none;border-color:var(--blue)}
+.eqn-row>input.no{border-color:var(--red);background:var(--red-soft)} .eqn-row>input.ok{border-color:var(--green);background:var(--green-soft)}
+@media (max-width:480px){.eqn-row>input{width:2.4em;font-size:1.05rem;padding:2px}}

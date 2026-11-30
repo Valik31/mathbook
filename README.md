@@ -27,7 +27,8 @@ trainers/             кожен тренажер — окремий файл
   generatory.js         генератори прикладів (усний рахунок, множення, …)
   skorochennia-drobiv.js, zvedennia-do-znamennyka.js, dodavannia-vidnimannia-drobiv.js,
   mnozhennia-drobiv.js, peretvorennia-mishanoho-chysla.js, mnozhennia-mishanykh-chysel.js,
-  vzaiemno-oberneni-chysla.js, dilennia-drobiv.js
+  vzaiemno-oberneni-chysla.js, dilennia-drobiv.js,
+  nevidomyi-chlen-proportsii.js   (розділ «Відношення і пропорція»)
 lessons/              кожен інтерактивний урок — окремий файл
 apps-script/Code.gs   сервер для Google Таблиці
 ar-lab/               AR/VR-лабораторія
@@ -37,7 +38,7 @@ ar-lab/               AR/VR-лабораторія
 
 1. Скопіюйте схожий файл з `trainers/` (наприклад, `zvedennia-do-znamennyka.js` — найкоротший) і дайте йому нову назву латиницею.
 2. Змініть назву в `MB.trainer('…', { … })`, текст підказки й логіку завдання. Усі поля описано в коментарі до `MB.trainer` у `js/core.js`.
-3. Напишіть `teacher: true`, щоб тренажер з'явився в блоці «Від учителя».
+3. Напишіть `teacher: true`, щоб тренажер з'явився в блоці «Від учителя», або `section: 'Назва розділу'` — тоді він потрапить у свій розділ (новий розділ з'являється автоматично).
 4. Підключіть файл в `index.html` рядком `<script src="trainers/назва.js"></script>` у блоці «Тренажери». Порядок рядків = порядок на сайті.
 
 ## Крок 1. Google Таблиця і скрипт
