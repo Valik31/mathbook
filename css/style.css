@@ -278,3 +278,19 @@ label.chk{display:flex;gap:8px;align-items:center;font-weight:600}
 .yn button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .yn>span{flex-basis:100%;text-align:center}
 .yn button{min-width:90px}
+/* урок про пропорцію: модель і схема «навхрест» */
+.prop-ctl{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:1.2rem;font-weight:700}
+.prop-ctl .stepper{gap:4px;padding:4px;border-radius:10px;background:var(--card)}
+.prop-ctl .stepper b{min-width:1.6em}
+.prop-prod{display:grid;grid-template-columns:auto auto;gap:4px 12px;align-items:center;font-size:1.2rem;font-weight:600}
+.prop-prod .muted{font-size:.85rem}
+.prop-cross{width:100%;max-width:340px;display:block;margin:4px auto}
+.prop-cross text{font:700 30px "Golos Text",sans-serif;fill:var(--ink)}
+.prop-cross text.eq{fill:var(--muted)}
+.prop-cross text.lbl{font-size:15px;font-weight:600}
+.prop-cross line{stroke:var(--ink);stroke-width:3}
+.prop-cross ellipse{fill:none;stroke-width:3}
+.prop-cross .sv-ext{stroke:var(--red)} .prop-cross .sv-mid{stroke:var(--blue)}
+.prop-cross .sv-ext-t{fill:var(--red)} .prop-cross .sv-mid-t{fill:var(--blue)}
+@media (max-width:420px){.prop-ctl{font-size:1rem}.prop-ctl .stepper button{width:26px;height:26px}}
+.prop-cross text{paint-order:stroke;stroke:var(--card);stroke-width:7px;stroke-linejoin:round}

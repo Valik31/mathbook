@@ -2,6 +2,7 @@
 // Зміст уроків лежить у папці lessons/, кожен файл додає урок у window.MB_LESSONS
 const SLIDE_LESSONS = window.MB_LESSONS || [];
 const fx = s => String(s)
+  .replace(/\{cross\}/g, () => propCross())
   .replace(/\{(\d+) (\d+)\/(\d+)\}/g, (_, w, n, d) => `<span class="mixed">${w}${F(n, d)}</span>`)
   .replace(/\{(\d+)\/(\d+)\}/g, (_, n, d) => F(n, d));
 const fxText = s => String(s).replace(/\{(\d+) (\d+)\/(\d+)\}/g, '$1 $2/$3').replace(/\{(\d+)\/(\d+)\}/g, '$1/$2');
@@ -10,7 +11,7 @@ const isTask = sl => TASK_TYPES.includes(sl.type);
 
 function startSlides(id) {
   const L = SLIDE_LESSONS.find(l => l.id === id);
-  game = { slides: true, L, title: 'Урок: ' + L.title, view: 'cover', sec: 0, k: 0, tasks: {}, revealed: {}, seen: {}, area: { a: 1, b: 2, c: 1, d: 3 }, watched: {}, results: [] };
+  game = { slides: true, L, title: 'Урок: ' + L.title, view: 'cover', sec: 0, k: 0, tasks: {}, revealed: {}, seen: {}, area: { a: 1, b: 2, c: 1, d: 3 }, prop: { a: 8, b: 4, c: 10, d: 5 }, watched: {}, results: [] };
   render();
 }
 const slideKey = () => game.sec + '-' + game.k;
@@ -76,6 +77,26 @@ function areaWidget() {
     ${areaGrid(a, b, c, d)}
     <p class="area-cap">${F(a, b)} · ${F(c, d)} = ${F(a * c, b * d)} <span class="muted">— зелених клітинок ${a * c} з ${b * d}</span></p></div>`;
 }
+/* ---------- модель пропорції: змінюй члени й дивись на добутки ---------- */
+function propWidget() {
+  const { a, b, c, d } = game.prop, E = a * d, M = b * c, ok = E === M;
+  const ctl = (k, cls, label) => `<span class="stepper ${cls}"><button onclick="propSet('${k}',-1)" aria-label="${label} менше">−</button><b>${game.prop[k]}</b><button onclick="propSet('${k}',1)" aria-label="${label} більше">+</button></span>`;
+  return `<div class="area-wrap prop-wrap">
+    <div class="prop-ctl">${ctl('a', 'p-ext', 'перший член')}<span class="op">:</span>${ctl('b', 'p-mid', 'другий член')}<span class="op">=</span>${ctl('c', 'p-mid', 'третій член')}<span class="op">:</span>${ctl('d', 'p-ext', 'четвертий член')}</div>
+    <div class="prop-prod"><span><span class="p-ext">${a} · ${d}</span> = <b>${E}</b></span><span class="muted">крайні</span>
+      <span><span class="p-mid">${b} · ${c}</span> = <b>${M}</b></span><span class="muted">середні</span></div>
+    <p class="msg ${ok ? 'ok' : 'no'}" style="margin:0">${ok ? `${E} = ${M} — добутки рівні, це пропорція.` : `${E} ≠ ${M} — добутки різні, це не пропорція. Спробуй зробити їх рівними!`}</p></div>`;
+}
+function propSet(k, dir) { game.prop[k] = Math.max(1, Math.min(30, game.prop[k] + dir)); $('#propW').innerHTML = propWidget(); }
+// Схема з підручника: пропорція дробом, овали «навхрест» з'єднують крайні та середні члени
+function propCross(a = 'a', b = 'b', c = 'c', d = 'd') {
+  return `<svg class="prop-cross" viewBox="0 0 330 120" role="img" aria-label="Крайні члени ${a} і ${d}, середні члени ${b} і ${c}">
+    <ellipse class="sv-mid" cx="110" cy="62" rx="74" ry="15" transform="rotate(-27 110 62)"/>
+    <ellipse class="sv-ext" cx="110" cy="62" rx="74" ry="15" transform="rotate(27 110 62)"/>
+    <text x="62" y="44">${a}</text><text x="62" y="98">${b}</text><text x="158" y="44">${c}</text><text x="158" y="98">${d}</text>
+    <line x1="48" y1="60" x2="86" y2="60"/><line x1="144" y1="60" x2="182" y2="60"/><text class="eq" x="104" y="70">=</text>
+    <text class="lbl sv-mid-t" x="200" y="40">середні члени</text><text class="lbl sv-ext-t" x="200" y="100">крайні члени</text></svg>`;
+}
 function areaSet(k, dir) {
   const A = game.area;
   A[k] = Math.max(1, Math.min(6, A[k] + dir));
@@ -92,7 +113,7 @@ function answerHtml(sl) {
 }
 function slideBody(sl, key) {
   if (sl.type === 'video') return videoBody(sl, key);
-  if (sl.type === 'theory') return `<h2>${esc(sl.title)}</h2><div class="theory">${fx(sl.html)}</div>${sl.widget === 'area' ? `<div id="areaW">${areaWidget()}</div>` : ''}`;
+  if (sl.type === 'theory') return `<h2>${esc(sl.title)}</h2><div class="theory">${fx(sl.html)}</div>${sl.widget === 'area' ? `<div id="areaW">${areaWidget()}</div>` : ''}${sl.widget === 'prop' ? `<div id="propW">${propWidget()}</div>` : ''}`;
   if (sl.type === 'example') {
     const r = game.revealed[key] || 0;
     return `<h2>${esc(sl.title)}</h2><p class="task">${fx(sl.task)}</p>
